@@ -1,4 +1,6 @@
-from fastapi import FastAPI
+from sys import path
+
+from fastapi import FastAPI, Path
 
 app = FastAPI()
 
@@ -24,5 +26,9 @@ async def get_book(id: int):
     return {"id": id, "title": f"这是第{id}本书"}
 
 @app.get("/user/id/{id}")
-async def get_userid(id: int):
+async def get_userid(id: int = Path(..., gt=0, lt=101, description="用户id，取值范围1-100")):
     return {"id": id, "title": f"普通用户 {id}"}
+
+@app.get("/author/{name}")
+async def get_name(name: str = Path(..., min_length=2, max_length=10)):
+    return {"name": f"这是{name}的信息"}
