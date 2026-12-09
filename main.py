@@ -1,6 +1,6 @@
 from sys import path
 
-from fastapi import FastAPI, Path
+from fastapi import FastAPI, Path, Query
 
 app = FastAPI()
 
@@ -32,3 +32,11 @@ async def get_userid(id: int = Path(..., gt=0, lt=101, description="用户id，�
 @app.get("/author/{name}")
 async def get_name(name: str = Path(..., min_length=2, max_length=10)):
     return {"name": f"这是{name}的信息"}
+
+# 需求 查询新闻 -> 分页, skip: 跳过的记录数,  limit: 返回的记录数 10
+@app.get("/news/news_list")
+async def get_news_list(
+    skip: int = Query(0, description="跳过的记录数", lt=100),
+    limit: int = Query(10, description="返回的记录数")
+):
+    return {"skip": skip, "limit": limit}
