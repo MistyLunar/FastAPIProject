@@ -19,3 +19,5 @@ env/
 # Test
 .pytest_cache/
 .coverage
+
+.DS_Store
