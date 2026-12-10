@@ -1,5 +1,4 @@
-from sys import path
-
+from pydantic import BaseModel
 from fastapi import FastAPI, Path, Query
 
 app = FastAPI()
@@ -40,3 +39,12 @@ async def get_news_list(
     limit: int = Query(10, description="返回的记录数")
 ):
     return {"skip": skip, "limit": limit}
+
+# 注册：用户名和密码 -> str
+class User(BaseModel):
+    username: str
+    password: str
+
+@app.post("/register")
+async def register(user: User):
+    return user
