@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from fastapi import FastAPI, Path, Query
 
 app = FastAPI()
@@ -42,8 +42,8 @@ async def get_news_list(
 
 # 注册：用户名和密码 -> str
 class User(BaseModel):
-    username: str
-    password: str
+    username: str = Field(default="Misty", min_length=2, max_length=10, description="用户名，长度要求2-10个字")
+    password: str = Field(min_length=3, max_length=20)
 
 @app.post("/register")
 async def register(user: User):
