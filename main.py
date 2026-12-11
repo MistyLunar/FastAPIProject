@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from fastapi import FastAPI, Path, Query
+from fastapi import FastAPI, Path, Query, HTTPException
 from fastapi.responses import HTMLResponse, FileResponse
 
 app = FastAPI()
@@ -66,10 +66,18 @@ class News(BaseModel):
     title: str
     content: str
 
-@app.get("/news/{id}", response_model=News)
-async def get_news(id: int,):
-    return {
-        "id": id,
-        "title": f"这是第{id}本书",
-        "content": "这是一本好书"
-    }
+# @app.get("/news/{id}", response_model=News)
+# async def get_news(id: int,):
+#     return {
+#         "id": id,
+#         "title": f"这是第{id}本书",
+#         "content": "这是一本好书"
+#     }
+
+# 需求：按 id 查询新闻 -> 1 - 6
+@app.get("/news/{id}")
+async def get_news(id: int):
+    id_list = [1, 2, 3, 4, 5, 6]
+    if id not in id_list:
+        raise HTTPException(status_code=404, detail="您查找的新闻不存在")
+    return {"id": id}
