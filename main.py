@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 from fastapi import FastAPI, Path, Query
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, FileResponse
 
 app = FastAPI()
 
@@ -53,3 +53,9 @@ async def register(user: User):
 @app.get("/html", response_class=HTMLResponse)
 async def get_html():
     return "<h1>Hello World</h1>"
+
+# 接口: 返回一张图片内容
+@app.get("/file")
+async def get_file():
+    path = "./files/1.jpg"
+    return FileResponse(path)
