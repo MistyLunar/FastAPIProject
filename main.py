@@ -1,5 +1,6 @@
 from pydantic import BaseModel, Field
 from fastapi import FastAPI, Path, Query
+from fastapi.responses import HTMLResponse
 
 app = FastAPI()
 
@@ -48,3 +49,7 @@ class User(BaseModel):
 @app.post("/register")
 async def register(user: User):
     return user
+
+@app.get("/html", response_class=HTMLResponse)
+async def get_html():
+    return "<h1>Hello World</h1>"
